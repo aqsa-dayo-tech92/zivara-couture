@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a96e;--gold-light:#e8d5a3;--gold-dark:#8b6914;--black:#0a0a0a;--cream:#faf6f0;--charcoal:#1a1a1a;--muted:#7a6e60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Josefin Sans',sans-serif;background:var(--cream);overflow-x:hidden;}
+a{text-decoration:none;}
+
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.97);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(201,169,110,0.2);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold);letter-spacing:0.15em;}
+.logo span{font-style:italic;font-weight:300;color:var(--gold-light);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);transition:color .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+
+/* HERO */
+.contact-hero{background:var(--black);padding:130px 40px 70px;position:relative;overflow:hidden;}
+.hero-dec{position:absolute;right:0;top:0;width:40%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(201,169,110,0.08),transparent 65%);}
+.contact-hero-label{font-size:0.58rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.contact-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:#fff;line-height:1.1;max-width:600px;}
+.contact-hero-title em{color:var(--gold);font-style:italic;}
+.contact-hero-sub{font-size:0.65rem;color:rgba(255,255,255,0.35);letter-spacing:0.12em;margin-top:12px;text-transform:uppercase;}
+
+/* CHANNELS */
+.channels{max-width:1100px;margin:0 auto;padding:72px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.channel-card{background:#fff;padding:36px 28px;border-bottom:3px solid transparent;transition:border-color .3s,transform .3s;}
+.channel-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.ch-icon{font-size:2.4rem;margin-bottom:16px;display:block;}
+.ch-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--charcoal);margin-bottom:8px;}
+.ch-sub{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.ch-val{font-size:0.78rem;color:var(--charcoal);letter-spacing:0.06em;line-height:2;}
+.ch-btn{display:inline-block;margin-top:16px;padding:9px 20px;border:1px solid var(--gold);color:var(--gold);font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;transition:all .3s;}
+.ch-btn:hover{background:var(--gold);color:var(--black);}
+.ch-btn.green{border-color:#25d366;color:#25d366;}
+.ch-btn.green:hover{background:#25d366;color:#fff;}
+
+/* MAIN LAYOUT */
+.contact-main{max-width:1100px;margin:0 auto;padding:0 40px 80px;display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start;}
+
+/* FORM */
+.form-box{background:#fff;padding:40px;border-top:3px solid var(--gold);}
+.sec-label{font-size:0.58rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid #f0ebe3;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1px solid #e0d8cc;font-family:'Josefin Sans',sans-serif;font-size:0.78rem;color:var(--charcoal);outline:none;transition:border-color .3s;background:#fff;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg textarea{resize:vertical;min-height:110px;}
+.fg select option{background:#fff;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.submit-btn{width:100%;background:var(--charcoal);color:#fff;border:none;padding:15px;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;letter-spacing:0.28em;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-top:4px;}
+.submit-btn:hover{background:var(--black);}
+.form-success{display:none;background:#f0f8f0;border:1px solid rgba(201,169,110,0.4);padding:20px;text-align:center;margin-top:16px;}
+.form-success h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold-dark);margin-bottom:6px;}
+.form-success p{font-size:0.65rem;color:var(--muted);line-height:1.9;}
+
+/* SIDEBAR INFO */
+.info-box{position:sticky;top:84px;}
+.info-card{background:var(--charcoal);color:#fff;padding:32px;margin-bottom:20px;}
+.info-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);margin-bottom:20px;}
+.info-item{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+.info-item-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.info-item-text{font-size:0.65rem;color:rgba(255,255,255,0.5);line-height:2.1;}
+.info-item-text strong{display:block;color:rgba(255,255,255,0.8);font-weight:400;letter-spacing:0.06em;margin-bottom:2px;}
+.hours-card{background:#fff;padding:28px;}
+.hours-card h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--charcoal);margin-bottom:16px;}
+.hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0ebe3;font-size:0.65rem;}
+.hours-row:last-child{border-bottom:none;}
+.hours-day{color:var(--muted);}
+.hours-time{color:var(--charcoal);font-weight:400;}
+.hours-time.closed{color:#c00;}
+.wa-cta-card{background:var(--gold);padding:24px;text-align:center;}
+.wa-cta-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--black);margin-bottom:6px;}
+.wa-cta-card p{font-size:0.6rem;color:rgba(0,0,0,0.55);margin-bottom:16px;letter-spacing:0.06em;}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:#fff;padding:10px 22px;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;}
+
+/* FAQ */
+.faq-section{background:var(--charcoal);padding:80px 40px;}
+.faq-inner{max-width:780px;margin:0 auto;}
+.faq-header{text-align:center;margin-bottom:48px;}
+.faq-header-label{font-size:0.58rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;}
+.faq-header-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:300;color:#fff;}
+.faq-item{border-bottom:1px solid rgba(201,169,110,0.15);overflow:hidden;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;cursor:pointer;}
+.faq-q-text{font-size:0.72rem;letter-spacing:0.06em;color:#fff;}
+.faq-toggle{color:var(--gold);font-size:1.2rem;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a-inner{padding:0 4px 18px;font-size:0.67rem;color:rgba(255,255,255,0.45);line-height:2.2;}
+
+footer{background:var(--black);padding:40px;color:rgba(255,255,255,0.35);text-align:center;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:12px;}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:16px 0;}
+.footer-nav a{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);transition:color .3s;}
+.footer-nav a:hover{color:var(--gold);}
+.footer-copy{font-size:0.6rem;border-top:1px solid rgba(201,169,110,0.1);padding-top:16px;margin-top:16px;}
+
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:wap 3s ease-in-out infinite;}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);}50%{box-shadow:0 4px 32px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1);}}
+
+@media(max-width:900px){
+  .channels{grid-template-columns:1fr 1fr;padding:48px 24px;}
+  .contact-main{grid-template-columns:1fr;padding:0 24px 60px;}
+  .info-box{position:static;}
+  header{padding:0 16px;}
+  .nav-links{display:none;}
+  .contact-hero{padding:110px 24px 56px;}
+  .faq-section{padding:60px 24px;}
+}
+@media(max-width:560px){
+  .channels{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="sale.html">Sale</a>
+    <a href="book-first.html">Book First</a>
+  </nav>
+</header>
+
+<div class="contact-hero">
+  <div class="hero-dec"></div>
+  <span class="contact-hero-label">Get In Touch</span>
+  <h1 class="contact-hero-title">We're Here to<br><em>Help You</em></h1>
+  <p class="contact-hero-sub">Questions · Orders · Custom Requests · Support</p>
+</div>
+
+<!-- CONTACT CHANNELS -->
+<div class="channels">
+  <div class="channel-card">
+    <span class="ch-icon">📱</span>
+    <div class="ch-title">WhatsApp</div>
+    <div class="ch-sub">Fastest Response</div>
+    <div class="ch-val">03331231639<br>Mon–Sat · 9AM – 9PM</div>
+    <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!%20I%20have%20a%20query." target="_blank" class="ch-btn green">💬 Chat Now</a>
+  </div>
+  <div class="channel-card">
+    <span class="ch-icon">📧</span>
+    <div class="ch-title">Email</div>
+    <div class="ch-sub">For Detailed Queries</div>
+    <div class="ch-val">zivaras86@gmail.com<br>Reply within 24 hours</div>
+    <a href="mailto:zivaras86@gmail.com" class="ch-btn">✉️ Send Email</a>
+  </div>
+  <div class="channel-card">
+    <span class="ch-icon">📸</span>
+    <div class="ch-title">Instagram</div>
+    <div class="ch-sub">New Arrivals & DMs</div>
+    <div class="ch-val">@zivara.pk<br>DM us for orders too</div>
+    <a href="https://instagram.com/zivara.pk" target="_blank" class="ch-btn">📱 Follow Us</a>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="contact-main">
+
+  <!-- CONTACT FORM -->
+  <div>
+    <form id="contactForm" action="https://formsubmit.co/zivaras86@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="📩 New Contact Form — ZIVARA Website">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-box">
+        <span class="sec-label">Send Us a Message</span>
+        <div class="form-row">
+          <div class="fg"><label>Your Name *</label><input type="text" name="Name" placeholder="Full name" required></div>
+          <div class="fg"><label>Phone Number *</label><input type="tel" name="Phone" placeholder="03XX-XXXXXXX" required></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" name="Email" placeholder="your@email.com"></div>
+        <div class="fg">
+          <label>Topic *</label>
+          <select name="Topic" required>
+            <option value="">— Select topic —</option>
+            <option>Order Inquiry</option>
+            <option>Custom Stitching Request</option>
+            <option>Product Information</option>
+            <option>Delivery / Tracking</option>
+            <option>Return / Exchange</option>
+            <option>Wholesale Inquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Your Message *</label><textarea name="Message" placeholder="Write your message here..." required></textarea></div>
+        <button type="submit" class="submit-btn" onclick="showFormSuccess()">✉️ Send Message</button>
+        <div class="form-success" id="formSuccess">
+          <h4>Message Received! 🎉</h4>
+          <p>We'll get back to you within 24 hours.<br>For urgent queries, WhatsApp us at <strong>03331231639</strong></p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="info-box">
+    <div class="info-card">
+      <h3>Contact Information</h3>
+      <div class="info-item">
+        <div class="info-item-icon">📱</div>
+        <div class="info-item-text"><strong>WhatsApp Hotline</strong>03331231639<br>(Client can change this anytime)</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-icon">📧</div>
+        <div class="info-item-text"><strong>Official Email</strong>zivaras86@gmail.com</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-icon">📸</div>
+        <div class="info-item-text"><strong>Instagram</strong>@zivara.pk</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-icon">📦</div>
+        <div class="info-item-text"><strong>Delivery</strong>Nationwide Pakistan · Cash on Delivery</div>
+      </div>
+    </div>
+
+    <div class="hours-card">
+      <h3>Business Hours</h3>
+      <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">9:00 AM – 6:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 8:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></div>
+    </div>
+
+    <div class="wa-cta-card">
+      <h4>Fastest Response?</h4>
+      <p>WhatsApp us directly for instant order assistance.</p>
+      <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!" target="_blank" class="wa-btn">
+        💬 WhatsApp Now
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="faq-header-label">Common Questions</span>
+      <h2 class="faq-header-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do you offer Cash on Delivery (COD)?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Yes! We offer 100% Cash on Delivery across Pakistan. You don't need to pay anything in advance. Pay only when your order arrives at your doorstep.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How do I provide my measurements for custom stitching?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">During checkout, select "Customized Stitching" and fill in your measurements (chest, length, shoulder, sleeves). Alternatively, WhatsApp us your measurements after placing the order. Our Size Guide page also helps you measure correctly.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How long does delivery take?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Unstitched fabric orders are dispatched within 1–2 working days. Custom stitched orders take 5–7 working days depending on complexity. We'll update you via WhatsApp with tracking details.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can I return or exchange a product?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">We accept exchanges within 7 days of delivery for unstitched fabric only, provided the item is unused and in original condition. Custom stitched items cannot be exchanged due to personalization. Please contact us via WhatsApp with photos of the issue.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What is the "Book First" pre-order system?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Book First lets you reserve upcoming or out-of-stock items before they're available. Submit your details and preferences, and we'll prepare your suit and contact you once it's ready — no advance payment needed.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do you ship outside Pakistan?</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Currently we ship within Pakistan only. For international orders, please WhatsApp us to discuss shipping options and payment arrangements.</div></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">ZIVARA Couture</div>
+  <div class="footer-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="book-first.html">Book First</a><a href="sale.html">Sale</a>
+    <a href="size-guide.html">Size Guide</a><a href="privacy.html">Privacy</a>
+  </div>
+  <div class="footer-copy">© 2025 ZIVARA Couture — zivaras86@gmail.com — 03331231639</div>
+</footer>
+
+<a href="https://wa.me/923331231639?text=Salam%20ZIVARA!" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleFaq(el){const item=el.parentElement;item.classList.toggle('open');}
+function showFormSuccess(){setTimeout(()=>{document.getElementById('formSuccess').style.display='block';},1800);}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book First — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c9a96e;--gold-light:#e8d5a3;--gold-dark:#8b6914;--black:#0a0a0a;--cream:#faf6f0;--charcoal:#1a1a1a;--text-muted:#7a6e60;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Josefin Sans',sans-serif;background:var(--black);color:#fff;min-height:100vh;}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.97);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,169,110,0.2);}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--gold);letter-spacing:0.15em;text-decoration:none;}
+  .logo span{font-style:italic;font-weight:300;color:var(--gold-light);}
+  .back-link{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;transition:color 0.3s;}
+  .back-link:hover{color:var(--gold);}
+
+  .page-wrapper{padding-top:64px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+  .book-hero{text-align:center;padding:60px 24px 48px;position:relative;}
+  .book-hero::before{content:'📁';font-size:3rem;display:block;margin-bottom:20px;opacity:0.8;}
+  .hero-badge{display:inline-block;background:var(--gold);color:var(--black);font-size:0.55rem;letter-spacing:0.35em;text-transform:uppercase;padding:5px 16px;margin-bottom:16px;}
+  .book-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:300;line-height:1.1;margin-bottom:16px;}
+  .book-title em{color:var(--gold);font-style:italic;}
+  .book-subtitle{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);max-width:480px;margin:0 auto;line-height:2;}
+  .book-divider{width:50px;height:1px;background:var(--gold);margin:24px auto;}
+
+  /* HOW IT WORKS */
+  .how-it-works{display:flex;justify-content:center;flex-wrap:wrap;gap:32px;padding:0 24px 56px;max-width:800px;margin:0 auto;}
+  .step{text-align:center;flex:1;min-width:160px;}
+  .step-num{width:40px;height:40px;border:1px solid rgba(201,169,110,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin:0 auto 12px;}
+  .step-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:8px;}
+  .step-desc{font-size:0.65rem;color:rgba(255,255,255,0.4);line-height:1.9;}
+
+  /* FORM */
+  .book-form-wrap{width:100%;max-width:560px;margin:0 auto;padding:0 24px 80px;}
+  .form-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,169,110,0.2);padding:36px;border-top:3px solid var(--gold);}
+  .form-section-title{font-size:0.58rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(201,169,110,0.15);}
+  .form-group{margin-bottom:20px;}
+  .form-group label{display:block;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:7px;}
+  .form-group input,
+  .form-group select,
+  .form-group textarea{width:100%;padding:12px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(201,169,110,0.2);color:#fff;font-family:'Josefin Sans',sans-serif;font-size:0.8rem;outline:none;transition:border-color 0.3s;}
+  .form-group input::placeholder,
+  .form-group textarea::placeholder{color:rgba(255,255,255,0.25);}
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{border-color:var(--gold);}
+  .form-group select option{background:var(--charcoal);}
+  .form-group textarea{resize:vertical;min-height:90px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  .submit-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:16px;font-family:'Josefin Sans',sans-serif;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;cursor:pointer;transition:background 0.3s;margin-top:8px;}
+  .submit-btn:hover{background:var(--gold-light);}
+
+  .assurance{display:flex;gap:16px;margin-top:20px;padding:16px;background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);}
+  .assurance-icon{font-size:1.5rem;flex-shrink:0;}
+  .assurance-text{font-size:0.65rem;color:rgba(255,255,255,0.45);line-height:1.9;}
+
+  .success-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:9000;align-items:center;justify-content:center;text-align:center;padding:24px;}
+  .success-overlay.show{display:flex;}
+  .success-box{max-width:440px;}
+  .success-icon{font-size:4rem;margin-bottom:20px;}
+  .success-box h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--gold);margin-bottom:12px;}
+  .success-box p{font-size:0.7rem;color:rgba(255,255,255,0.5);line-height:2;margin-bottom:24px;}
+  .success-close{background:var(--gold);color:var(--black);border:none;padding:12px 32px;font-family:'Josefin Sans',sans-serif;font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;cursor:pointer;}
+
+  .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 4px 20px rgba(37,211,102,0.5);display:flex;align-items:center;justify-content:center;text-decoration:none;animation:wa-pulse 3s ease-in-out infinite;}
+  .whatsapp-float svg{width:28px;height:28px;fill:#fff;}
+  @keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);}50%{box-shadow:0 4px 32px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1);}}
+
+  @media(max-width:600px){
+    .form-card{padding:20px;}
+    .form-row{grid-template-columns:1fr;}
+    .how-it-works{gap:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <a href="index.html" class="back-link">← Home</a>
+</header>
+
+<div class="page-wrapper">
+  <div class="book-hero">
+    <div class="hero-badge">📁 Pre-Order System</div>
+    <h1 class="book-title">Book <em>First</em>,<br>Receive First</h1>
+    <p class="book-subtitle">Reserve upcoming stock before it sells out. Submit your booking and we'll prepare your order & contact you for confirmation.</p>
+    <div class="book-divider"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-it-works">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Submit Booking</div>
+      <div class="step-desc">Fill the form with your dress preferences & contact details.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">We Prepare</div>
+      <div class="step-desc">ZIVARA team gets your suit ready according to your booking.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">We Contact You</div>
+      <div class="step-desc">You receive a confirmation message with dispatch details.</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="book-form-wrap">
+    <form id="bookForm" action="https://formsubmit.co/zivaras86@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="📁 New ZIVARA Pre-Order Booking!">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="Form Type" value="Book First / Pre-Order">
+
+      <div class="form-card">
+        <p class="form-section-title">01 — Your Contact Info</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="Customer Name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="Contact Number" placeholder="03XX-XXXXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number (if different)</label>
+          <input type="tel" name="WhatsApp Number" placeholder="03XX-XXXXXXX (optional)">
+        </div>
+
+        <p class="form-section-title" style="margin-top:28px;">02 — Dress / Fabric Details</p>
+
+        <div class="form-group">
+          <label>Collection / Category *</label>
+          <select name="Collection Category" required>
+            <option value="">— Select collection —</option>
+            <option value="Muharram Black Edition">🖤 Muharram Black Edition</option>
+            <option value="White Lawn Collection">🤍 White Lawn Collection</option>
+            <option value="Applique Fabrics">🌺 Applique Fabrics</option>
+            <option value="Premium Dupattas">✨ Premium Dupattas</option>
+            <option value="Sindhi Cultural Collection">☸️ Sindhi Cultural Collection</option>
+            <option value="New/Upcoming Stock">🆕 New / Upcoming Stock</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Dress / Fabric Name *</label>
+          <input type="text" name="Dress Fabric Name" placeholder="E.g. Zari Kaam Black Suit, Ajrak 3-Piece..." required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Color / Variant</label>
+          <input type="text" name="Color Preference" placeholder="E.g. Black, Off-White, Red Ajrak...">
+        </div>
+
+        <p class="form-section-title" style="margin-top:28px;">03 — Customization & Notes</p>
+
+        <div class="form-group">
+          <label>Stitching Preference</label>
+          <select name="Stitching Preference">
+            <option value="Unstitched">Unstitched Fabric</option>
+            <option value="Standard Size - S">Standard — Small (S)</option>
+            <option value="Standard Size - M">Standard — Medium (M)</option>
+            <option value="Standard Size - L">Standard — Large (L)</option>
+            <option value="Standard Size - XL">Standard — XL</option>
+            <option value="Customized Stitching">✂️ Customized (I'll provide measurements)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Custom Instructions / Notes</label>
+          <textarea name="Custom Instructions" placeholder="E.g. Chest: 38 inches, Length: 42 inches, Shoulder: 15 inches. Or any special requirement, deadline, or notes..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" onclick="showSuccess()">
+          📋 Submit Booking Query
+        </button>
+
+        <div class="assurance">
+          <div class="assurance-icon">🔒</div>
+          <div class="assurance-text">
+            Your information is safe with us. After submitting, ZIVARA team will prepare your order and reach out to you via WhatsApp/phone to confirm details before dispatch. No payment required in advance.
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎀</div>
+    <h2>Booking Received!</h2>
+    <p>Thank you for booking with ZIVARA Couture.<br>
+    Your query has been submitted successfully.<br><br>
+    Our team will prepare your order and contact you shortly on your provided number to confirm all details.<br><br>
+    <strong style="color:var(--gold);">ZIVARA — zivaras86@gmail.com</strong><br>
+    WhatsApp: 03115850847</p>
+    <button class="success-close" onclick="document.getElementById('successOverlay').classList.remove('show');window.location.href='index.html'">← Back to Collections</button>
+  </div>
+</div>
+
+<a href="https://wa.me/923115850847?text=Salam%20ZIVARA!%20I%20want%20to%20pre-book%20an%20upcoming%20order." class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function showSuccess() {
+  setTimeout(function() {
+    document.getElementById('successOverlay').classList.add('show');
+  }, 1800);
+}
+</script>
+</body>
+</html>

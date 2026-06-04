@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dupatta Collection — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8b6914;
+    --black: #0a0a0a;
+    --cream: #faf6f0;
+    --warm-white: #f5f0e8;
+    --charcoal: #1a1a1a;
+    --text-muted: #7a6e60;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+
+  /* ── HEADER ── */
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,169,110,0.25);}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold);letter-spacing:0.15em;text-decoration:none;}
+  .logo span{font-style:italic;font-weight:300;color:var(--gold-light);}
+  .header-actions{display:flex;align-items:center;gap:20px;}
+  .header-icon{background:none;border:none;color:var(--gold-light);cursor:pointer;font-size:1.1rem;position:relative;display:flex;align-items:center;gap:6px;font-family:'Josefin Sans',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s;text-decoration:none;}
+  .header-icon:hover{color:var(--gold);}
+  .header-icon svg{width:18px;height:18px;}
+  .book-first-btn{background:var(--gold);color:var(--black);border:none;padding:8px 18px;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .book-first-btn:hover{background:var(--gold-light);}
+
+  /* ── BANNER / HERO SECTION ── */
+  .category-banner{height:45vh;background:var(--black);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:64px;}
+  .banner-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,169,110,0.15) 0%,transparent 70%);}
+  .banner-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(201,169,110,0.02) 40px,rgba(201,169,110,0.02) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(201,169,110,0.02) 40px,rgba(201,169,110,0.02) 41px);}
+  .banner-content{text-align:center;position:relative;z-index:2;padding:0 20px;}
+  .banner-tag{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .banner-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:#fff;line-height:1.2;}
+  .banner-title em{font-style:italic;color:var(--gold-light);}
+  .banner-divider{width:60px;height:1px;background:var(--gold);margin:20px auto 0;}
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb{max-width:1200px;margin:24px auto 0;padding:0 24px;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;}
+  .breadcrumb a{color:var(--text-muted);text-decoration:none;transition:color 0.3s;}
+  .breadcrumb a:hover{color:var(--gold-dark);}
+  .breadcrumb span{color:var(--gold);margin:0 8px;}
+
+  /* ── PRODUCT GRID SECTION ── */
+  .product-section{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
+  
+  /* Grid Layout */
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px;}
+  
+  /* Luxury Product Card Design */
+  .product-card{background:#fff;border:1px solid rgba(201,169,110,0.15);position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);display:flex;flex-direction:column;}
+  .product-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(139,105,20,0.06);border-color:rgba(201,169,110,0.4);}
+  
+  /* Placeholder Image Styling matching Luxury Theme */
+  .product-img-holder{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1f1a15 0%,#0a0a0a 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .product-img-holder::after{content:'✦';font-size:3rem;color:rgba(201,169,110,0.15);font-family:'Cormorant Garamond',serif;}
+  
+  /* Badges */
+  .prod-badge{position:absolute;top:16px;left:16px;z-index:3;font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;background:var(--black);color:var(--gold);border:1px solid var(--gold);padding:4px 10px;}
+  
+  /* Save/Heart Button */
+  .heart-btn{position:absolute;top:16px;right:16px;z-index:3;background:rgba(255,255,255,0.9);border:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--charcoal);cursor:pointer;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+  .heart-btn:hover{background:var(--black);color:var(--gold);}
+  .heart-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;}
+
+  /* Product Info */
+  .product-info{padding:20px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:between;}
+  .prod-category{font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+  .prod-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--charcoal);margin-bottom:10px;line-height:1.3;}
+  .price-box{margin-top:auto;padding-top:12px;}
+  .old-price{font-size:0.75rem;text-decoration:line-through;color:rgba(0,0,0,0.3);margin-right:8px;}
+  .current-price{font-size:0.95rem;font-weight:400;color:var(--gold-dark);letter-spacing:0.05em;}
+  
+  /* Buy/View Button */
+  .view-det-btn{margin-top:16px;width:100%;background:var(--black);color:#fff;border:none;padding:12px 0;font-family:'Josefin Sans',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;display:block;text-decoration:none;}
+  .view-det-btn:hover{background:var(--gold);color:var(--black);}
+
+  /* ── FOOTER ── */
+  footer{background:var(--black);padding:56px 24px 24px;color:rgba(255,255,255,0.45);margin-top:auto;}
+  .footer-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(201,169,110,0.15);}
+  .footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:12px;}
+  .footer-tagline{font-size:0.65rem;line-height:1.9;letter-spacing:0.05em;}
+  .footer-heading{font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .footer-links{list-style:none;}
+  .footer-links li{margin-bottom:8px;}
+  .footer-links a{font-size:0.7rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.05em;transition:color 0.3s;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-contact{font-size:0.7rem;line-height:2.2;}
+  .footer-bottom{max-width:1000px;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-copy{font-size:0.6rem;letter-spacing:0.1em;}
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 4px 20px rgba(37,211,102,0.5);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;}
+  .whatsapp-float:hover{transform:scale(1.1);}
+  .whatsapp-float svg{width:28px;height:28px;fill:#fff;}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    header{padding:0 16px;}
+    .logo{font-size:1.3rem;}
+    .header-actions{gap:12px;}
+    .header-icon span, .book-first-btn span{display:none;}
+    .category-banner{height:35vh;}
+    .products-grid{grid-template-columns:1fr 1fr;gap:16px;}
+    .prod-title{font-size:1.1rem;}
+  }
+  @media(max-width:480px){
+    .products-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER (Exact Same As Index) -->
+<header>
+  <a href="./index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <div class="header-actions">
+    <a href="./size-guide.html" class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16M4 12h16M7 8v8M12 8v8M17 8v8"/></svg>
+      <span>Size Guide</span>
+    </a>
+    <button class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Saved</span>
+    </button>
+    <a href="./book-first.html" class="book-first-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Book First</span>
+    </a>
+  </div>
+</header>
+
+<!-- ROYAL CATEGORY BANNER -->
+<section class="category-banner">
+  <div class="banner-bg"></div>
+  <div class="banner-lines"></div>
+  <div class="banner-content">
+    <p class="banner-tag">✦ Heritage Shawls ✦</p>
+    <h1 class="banner-title"><em>Dupatta</em> Collection</h1>
+    <div class="banner-divider"></div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="./index.html">Home</a><span>/</span><span> Dupattas</span>
+</div>
+
+<!-- PRODUCT GRID SECTION -->
+<main class="product-section">
+  <div class="products-grid">
+
+    <!-- Dupatta Product 1 -->
+<div class="product-card">
+  <span class="prod-badge">Hand-Block</span>
+  <button class="heart-btn">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  </button>
+  <div class="product-img-holder" style="position: relative; width: 100%; height: 300px;">
+    <img src="dupatta1.jpg" alt="Royal Ajrak Dupatta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10; border-radius: 12px 12px 0 0;">
+  </div>
+  <div class="product-info">
+    <span class="prod-category">Dupatta</span>
+    <h3 class="prod-title">Royal Ajrak Block Printed Dupatta</h3>
+    <div class="price-box">
+      <span class="old-price">Rs.2,500</span>
+      <span class="current-price">Rs.1,850</span>
+    </div>
+    <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!%20I%20want%20to%20order%20Royal%20Ajrak%20Block%20Printed%20Dupatta." class="view-det-btn" target="_blank">Order on WhatsApp</a>
+  </div>
+</div>
+
+<!-- Dupatta Product 2 -->
+<div class="product-card">
+  <span class="prod-badge">Mirror Work</span>
+  <button class="heart-btn">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  </button>
+  <div class="product-img-holder" style="position: relative; width: 100%; height: 300px;">
+    <img src="dupatta2.jpeg" alt="Organza Dupatta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+  </div>
+  <div class="product-info">
+    <span class="prod-category">Hand-Woven</span>
+    <h3 class="prod-title">Organza Dupatta</h3>
+    <div class="price-box">
+      <span class="old-price">Rs.4,000</span>
+      <span class="current-price">Rs.2,950</span>
+    </div>
+    <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!%20I%20want%20to%20order%20Traditional%20Sindhi%20Mirror%20Work%20Shawl." class="view-det-btn" target="_blank">Order on WhatsApp</a>
+  </div>
+</div>
+
+<!-- Dupatta Product 3 -->
+<div class="product-card">
+  <span class="prod-badge">Best Seller</span>
+  <button class="heart-btn">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  </button>
+  <div class="product-img-holder" style="position: relative; width: 100%; height: 300px;">
+    <img src="dupatta3.jpg" alt="Premium Patchwork Rilli Dupatta" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px 12px 0 0;">
+  </div>
+  <div class="product-info">
+    <span class="prod-category">Rilli Art</span>
+    <h3 class="prod-title">Premium Patchwork Rilli Dupatta</h3>
+    <div class="price-box">
+      <span class="old-price">Rs.3,500</span>
+      <span class="current-price">Rs.2,499</span>
+    </div>
+    <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!%20I%20want%20to%20order%20Premium%20Patchwork%20Rilli%20Dupatta." class="view-det-btn" target="_blank">Order on WhatsApp</a>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER (Exact Same As Index) -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">ZIVARA Couture</div>
+      <p class="footer-tagline">Elevating traditions with premium luxury fabrics, artisanal craftsmanship, and customizable stitched luxury.</p>
+    </div>
+    <div>
+      <h4 class="footer-heading">Collections</h4>
+      <ul class="footer-links">
+        <li><a href="./black-collection.html">Muharram Black Edition</a></li>
+        <li><a href="./white-lawn.html">White Lawn Collection</a></li>
+        <li><a href="./applique-fabrics.html">Applique Fabrics</a></li>
+        <li><a href="./sindhi-collection.html">Sindhi Cultural Collection</a></li>
+        <li><a href="./dupatta.html">Sindhi Dupatta Collection</a></li>
+        <li><a href="./sale.html">Sale Items</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="./about.html">About Us</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./size-guide.html">Size Guide</a></li>
+        <li><a href="./book-first.html">📁 Book First</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Contact</h4>
+      <div class="footer-contact">
+        <div>📧 zivaras86@gmail.com</div>
+        <div>📱 WhatsApp: 03115850847</div>
+        <div>📍 Pakistan — Nationwide Delivery</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 ZIVARA Couture. All rights reserved.</span>
+    <span class="footer-copy" style="color:rgba(201,169,110,0.7);">Designed & Developed by <strong style="color:var(--gold-light);">Aqsa Dayo</strong></span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923115850847?text=Salam%20ZIVARA!" class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>

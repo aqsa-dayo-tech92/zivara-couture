@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>White Lawn Collection — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-hero-bg{background:linear-gradient(135deg,#c8e6e0 0%,#d8f0ea 50%,#e8f8f2 100%);}
+.page-hero .page-label,.page-hero .page-subtitle{color:rgba(30,80,60,0.6);}
+.page-hero .page-title{color:#1a3d2e;}
+.page-hero .page-divider{background:var(--gold-dark);}
+.p1-bg{background:linear-gradient(160deg,#f0f8f5 0%,#e8f4f0 100%);}
+.p2-bg{background:linear-gradient(160deg,#f5f8f0 0%,#ecf5e8 100%);}
+.p3-bg{background:linear-gradient(160deg,#f8f0f5 0%,#f4e8f0 100%);}
+.p4-bg{background:linear-gradient(160deg,#f0f5f8 0%,#e8f0f5 100%);}
+.p5-bg{background:linear-gradient(160deg,#f8f8f0 0%,#f4f4e8 100%);}
+.p6-bg{background:linear-gradient(160deg,#f0f8f8 0%,#e8f4f4 100%);}
+.product-img-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:0.25;}
+.prod-label{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--text-muted);font-family:'Josefin Sans',sans-serif;display:block;margin:6px 0 2px;}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <div class="header-actions">
+    <a href="index.html" class="back-link">← Back</a>
+    <a href="book-first.html" class="book-first-btn"><span>📁 Book First</span></a>
+  </div>
+</header>
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <span class="page-label">Summer 2025</span>
+    <h1 class="page-title">White Lawn<br><em style="font-style:italic;color:var(--gold-dark);">Collection</em></h1>
+    <p class="page-subtitle">Breathable lawn · Elegant white embroidery · Summer luxury</p>
+    <div class="page-divider"></div>
+  </div>
+</div>
+<div class="products-section">
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p1-bg"><div class="product-img-icon">🌸</div></div>
+      <img src="white1.jpeg" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <div class="badge">Bestseller</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">3-Piece Lawn Suit</span>
+        <div class="product-name">Pearl White Embroidered Suit</div>
+        <div class="product-variant">Lawn · White · Floral Embroidery</div>
+        <div class="product-price">Rs. 2,800</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Pearl+White+Embroidered+Suit&price=2800" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Pearl%20White%20Embroidered%20Suit%20(Rs.%202%2C800).%20Please%20share%20stitching%20details." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p2-bg"><div class="product-img-icon">🤍</div></div>
+      <img src="white2.webp" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Kurta Fabric</span>
+        <div class="product-name">Lace Border White Kurta</div>
+        <div class="product-variant">Cotton Lawn · White · Lace Detail</div>
+        <div class="product-price">Rs. 1,600</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Lace+Border+White+Kurta&price=1600" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Lace%20Border%20White%20Kurta%20(Rs.%201%2C600).%20Please%20share%20details." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p3-bg"><div class="product-img-icon">☁️</div></div>
+      <img src="white3.webp" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <div class="badge">New</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">2-Piece Suit</span>
+        <div class="product-name">Chikan Kari White Suit</div>
+        <div class="product-variant">Lawn · Off-White · Chikan Work</div>
+        <div class="product-price">Rs. 3,200</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Chikan+Kari+White+Suit&price=3200" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Chikan%20Kari%20White%20Suit%20(Rs.%203%2C200).%20Please%20share%20details." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p4-bg"><div class="product-img-icon">✿</div></div>
+      <img src="white4.webp" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Dupatta</span>
+        <div class="product-name">White Net Embroidered Dupatta</div>
+        <div class="product-variant">Net · White · Zari Border</div>
+        <div class="product-price">Rs. 1,200</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=White+Net+Embroidered+Dupatta&price=1200" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20White%20Net%20Embroidered%20Dupatta%20(Rs.%201%2C200)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p5-bg"><div class="product-img-icon">🌼</div></div>
+      <img src="white5.webp" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <div class="badge">Limited</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">3-Piece Suit</span>
+        <div class="product-name">Ivory Silk Blend Suit</div>
+        <div class="product-variant">Silk Blend · Ivory · Hand Embroidery</div>
+        <div class="product-price">Rs. 4,800</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Ivory+Silk+Blend+Suit&price=4800" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Ivory%20Silk%20Blend%20Suit%20(Rs.%204%2C800)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="product-img-bg p6-bg"><div class="product-img-icon">🕊️</div></div>
+      <img src="white6.webp" alt="Pearl White Suit" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;">
+        <button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Kurta Fabric</span>
+        <div class="product-name">Printed White Lawn</div>
+        <div class="product-variant">Lawn · White Print · Digital Print</div>
+        <div class="product-price">Rs. 1,400</div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Printed+White+Lawn&price=1400" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923115850847?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Printed%20White%20Lawn%20(Rs.%201%2C400)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">ZIVARA Couture</div>
+  <div class="footer-links-row">
+    <a href="index.html">Home</a><a href="book-first.html">Book First</a><a href="checkout.html">Checkout</a><a href="https://instagram.com/zivara.pk" target="_blank">@zivara.pk</a>
+  </div>
+  <div class="footer-copy">© 2025 ZIVARA Couture · zivaras86@gmail.com · 03115850847</div>
+</footer>
+<a href="https://wa.me/923115850847?text=Salam%20ZIVARA!%20I%20want%20to%20know%20more%20about%20the%20White%20Lawn%20Collection." class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+<script>function toggleFav(btn){btn.classList.toggle('active');btn.textContent=btn.classList.contains('active')?'♥':'♡';}</script>
+</body>
+</html>
+HTMLEOF
+echo "white done"
+Output
+
+white done
+

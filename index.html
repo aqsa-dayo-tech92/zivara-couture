@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIVARA Couture — Luxury Pakistani Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8b6914;
+    --black: #0a0a0a;
+    --cream: #faf6f0;
+    --warm-white: #f5f0e8;
+    --charcoal: #1a1a1a;
+    --text-muted: #7a6e60;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Josefin Sans',sans-serif;background:var(--cream);color:var(--charcoal);overflow-x:hidden;}
+
+  /* ── HEADER ── */
+  header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,169,110,0.25);}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold);letter-spacing:0.15em;text-decoration:none;}
+  .logo span{font-style:italic;font-weight:300;color:var(--gold-light);}
+  .header-actions{display:flex;align-items:center;gap:20px;}
+  .header-icon{background:none;border:none;color:var(--gold-light);cursor:pointer;font-size:1.1rem;position:relative;display:flex;align-items:center;gap:6px;font-family:'Josefin Sans',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s;text-decoration:none;}
+  .header-icon:hover{color:var(--gold);}
+  .header-icon svg{width:18px;height:18px;}
+  .book-first-btn{background:var(--gold);color:var(--black);border:none;padding:8px 18px;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .book-first-btn:hover{background:var(--gold-light);}
+
+  /* ── HERO ── */
+  .hero{height:100vh;background:var(--black);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(201,169,110,0.12) 0%,transparent 65%),radial-gradient(ellipse at 20% 80%,rgba(201,169,110,0.07) 0%,transparent 50%);animation:pulse-bg 8s ease-in-out infinite alternate;}
+  @keyframes pulse-bg{from{opacity:0.7;}to{opacity:1;}}
+  .hero-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,169,110,0.04) 80px,rgba(201,169,110,0.04) 81px),repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,169,110,0.04) 80px,rgba(201,169,110,0.04) 81px);}
+  .hero-content{text-align:center;position:relative;z-index:2;padding:0 20px;}
+  .hero-tag{font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp 1s 0.3s forwards;}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:300;color:#fff;line-height:1.05;margin-bottom:16px;opacity:0;animation:fadeUp 1s 0.5s forwards;}
+  .hero-title em{font-style:italic;color:var(--gold);}
+  .hero-subtitle{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:48px;opacity:0;animation:fadeUp 1s 0.7s forwards;max-width:500px;margin-left:auto;margin-right:auto;line-height:2;}
+  .hero-cta{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(201,169,110,0.5);color:var(--gold);padding:14px 36px;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;text-decoration:none;transition:all 0.4s;opacity:0;animation:fadeUp 1s 0.9s forwards;}
+  .hero-cta:hover{background:var(--gold);color:var(--black);}
+  .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.3);font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollDrop 2s ease-in-out infinite;}
+  @keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ── MARQUEE ── */
+  .marquee-bar{background:var(--gold);overflow:hidden;white-space:nowrap;padding:10px 0;}
+  .marquee-track{display:inline-flex;animation:marquee 18s linear infinite;}
+  .marquee-track span{font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--black);padding:0 40px;font-weight:400;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ── SECTION HEADERS ── */
+  .section-header{text-align:center;padding:72px 24px 48px;}
+  .section-label{font-size:0.6rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:300;color:var(--charcoal);line-height:1.2;}
+  .section-divider{width:60px;height:1px;background:var(--gold);margin:20px auto 0;}
+
+  /* ── COLLECTIONS GRID ── */
+  .collections{padding:0 24px 80px;max-width:1200px;margin:0 auto;}
+  .collections-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+  .collection-card{position:relative;overflow:hidden;background:var(--black);cursor:pointer;text-decoration:none;display:block;aspect-ratio:3/4;transition:transform 0.4s;}
+  .collection-card:hover{transform:translateY(-6px);}
+  .card-bg{position:absolute;inset:0;transition:transform 0.6s ease;}
+  .collection-card:hover .card-bg{transform:scale(1.05);}
+  .card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.2) 50%,transparent 100%);}
+  .card-content{position:absolute;bottom:0;left:0;right:0;padding:28px 24px;}
+  .card-badge{font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);background:rgba(201,169,110,0.15);border:1px solid rgba(201,169,110,0.3);padding:4px 10px;display:inline-block;margin-bottom:10px;}
+  .card-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:#fff;line-height:1.2;margin-bottom:8px;}
+  .card-desc{font-size:0.65rem;letter-spacing:0.1em;color:rgba(255,255,255,0.55);line-height:1.8;}
+  .card-arrow{position:absolute;top:24px;right:24px;width:36px;height:36px;border:1px solid rgba(201,169,110,0.4);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all 0.3s;}
+  .collection-card:hover .card-arrow{background:var(--gold);color:var(--black);}
+
+  /* Card Pattern Backgrounds */
+  .bg-black-ed{background:linear-gradient(135deg,#0a0a0a 0%,#1a0a0a 50%,#0d0d0d 100%);}
+  .bg-black-ed::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(201,169,110,0.15),transparent 60%),repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(201,169,110,0.03) 20px,rgba(201,169,110,0.03) 21px);}
+  .bg-white-lawn{background:linear-gradient(135deg,#e8f4f0 0%,#d4ede5 50%,#c5e4d8 100%);}
+  .bg-white-lawn::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(255,255,255,0.6),transparent 50%);}
+  .bg-applique{background:linear-gradient(135deg,#2d1a0e 0%,#4a2c14 50%,#3d2010 100%);}
+  .bg-applique::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,169,110,0.2),transparent 60%);}
+  .bg-sale{background:linear-gradient(135deg,#4a0e17 0%,#2d0a0f 50%,#1a0508 100%);}
+  .bg-sale::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(235,94,85,0.15),transparent 60%);}
+  .bg-sindhi{background:linear-gradient(135deg,#1a0a0a 0%,#2d0f0f 50%,#3d1515 100%);}
+  .bg-sindhi::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 60%,rgba(220,60,60,0.15),transparent 55%),repeating-linear-gradient(-45deg,transparent,transparent 15px,rgba(201,169,110,0.04) 15px,rgba(201,169,110,0.04) 16px);}
+  .bg-dupatta{background:linear-gradient(135deg,#3a1b02 0%,#5c2e0b 50%,#2b1301 100%);}
+  .bg-dupatta::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,169,110,0.18),transparent 60%),repeating-linear-gradient(90deg,transparent,transparent 10px,rgba(201,169,110,0.02) 10px,rgba(201,169,110,0.02) 11px);}
+  .card-pattern{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;opacity:0.07;color:#fff;white-space:nowrap;pointer-events:none;}
+
+  /* ── FEATURES STRIP ── */
+  .features{background:var(--charcoal);padding:56px 24px;}
+  .features-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;text-align:center;}
+  .feature-item{padding:24px 16px;}
+  .feature-icon{font-size:1.6rem;margin-bottom:12px;}
+  .feature-title{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .feature-desc{font-size:0.7rem;color:rgba(255,255,255,0.45);line-height:1.8;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--black);padding:56px 24px 24px;color:rgba(255,255,255,0.45);}
+  .footer-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(201,169,110,0.15);}
+  .footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:12px;}
+  .footer-tagline{font-size:0.65rem;line-height:1.9;letter-spacing:0.05em;}
+  .footer-heading{font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .footer-links{list-style:none;}
+  .footer-links li{margin-bottom:8px;}
+  .footer-links a{font-size:0.7rem;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.05em;transition:color 0.3s;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-contact{font-size:0.7rem;line-height:2.2;}
+  .footer-bottom{max-width:1000px;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-copy{font-size:0.6rem;letter-spacing:0.1em;}
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 4px 20px rgba(37,211,102,0.5);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.3s,box-shadow 0.3s;animation:wa-pulse 3s ease-in-out infinite;}
+  .whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+  .whatsapp-float svg{width:28px;height:28px;fill:#fff;}
+  @keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.5);}50%{box-shadow:0 4px 32px rgba(37,211,102,0.8),0 0 0 8px rgba(37,211,102,0.1);}}
+
+  /* ── SAVED / FAVORITES PANEL ── */
+  .fav-panel{position:fixed;top:0;right:-360px;width:340px;height:100vh;background:var(--black);z-index:2000;transition:right 0.4s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(201,169,110,0.2);display:flex;flex-direction:column;}
+  .fav-panel.open{right:0;}
+  .fav-header{padding:80px 24px 24px;border-bottom:1px solid rgba(201,169,110,0.15);}
+  .fav-header h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#fff;}
+  .fav-close{position:absolute;top:20px;right:20px;background:none;border:1px solid rgba(201,169,110,0.3);color:var(--gold);width:36px;height:36px;cursor:pointer;font-size:1rem;}
+  .fav-body{flex:1;overflow-y:auto;padding:24px;}
+  .fav-empty{text-align:center;padding:40px 0;color:rgba(255,255,255,0.3);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;}
+  .fav-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1999;opacity:0;pointer-events:none;transition:opacity 0.4s;}
+  .fav-overlay.open{opacity:1;pointer-events:all;}
+  
+  /* 🛒 SAVED PANEL BOTTOM CHECKOUT BUTTON */
+  .fav-checkout-btn{background:var(--gold);color:var(--black);text-align:center;padding:16px;font-size:0.75rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;display:block;transition:all 0.3s;border-top:1px solid rgba(201,169,110,0.3);}
+  .fav-checkout-btn:hover{background:var(--gold-light);}
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media(max-width:768px){
+    header{padding:0 16px;}
+    .logo{font-size:1.3rem;}
+    .header-actions{gap:12px;}
+    .header-icon span, .book-first-btn span{display:none;}
+    .hero-title{font-size:clamp(2.2rem,9vw,3.5rem);}
+    .collections{padding:0 12px 60px;}
+    .collections-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .collection-card{aspect-ratio:2/3;}
+    .card-title{font-size:1.1rem;}
+    .whatsapp-float{bottom:20px;right:16px;width:50px;height:50px;}
+  }
+  @media(max-width:480px){
+    .collections-grid{grid-template-columns:1fr;}
+    .card-title{font-size:1.3rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="./index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <div class="header-actions">
+    <a href="./size-guide.html" class="header-icon" title="View Size Guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16M4 12h16M7 8v8M12 8v8M17 8v8"/></svg>
+      <span>Size Guide</span>
+    </a>
+
+    <button class="header-icon" onclick="toggleFav()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Saved</span>
+    </button>
+
+    <!-- 🛒 ADDED CHECKOUT BUTTON IN HEADER -->
+    <a href="./checkout.html" class="header-icon" title="Checkout Now">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Checkout</span>
+    </a>
+
+    <a href="./book-first.html" class="book-first-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Book First</span>
+    </a>
+  </div>
+</header>
+
+<!-- SAVED / FAVORITES OVERLAY PANEL -->
+<div class="fav-overlay" id="favOverlay" onclick="toggleFav()"></div>
+<div class="fav-panel" id="favPanel">
+  <button class="fav-close" onclick="toggleFav()">✕</button>
+  <div class="fav-header"><h3>Your Saved Items</h3></div>
+  <div class="fav-body" id="favBody">
+    <div class="fav-empty">♡<br><br>No saved items yet.<br>Heart any product to save it here.</div>
+  </div>
+  <!-- 🛒 PROCEED TO CHECKOUT BUTTON INSIDE SIDE PANEL -->
+  <a href="./checkout.html" class="fav-checkout-btn">Proceed to Checkout →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-tag">✦ New Collection 2026 ✦</p>
+    <h1 class="hero-title">Where Tradition<br>Meets <em>Luxury</em></h1>
+    <p class="hero-subtitle">Premium fabrics · Artisanal craftsmanship<br>Customizable stitched luxury — crafted for you</p>
+    <a href="#collections" class="hero-cta">Explore Collections</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Muharram Black Edition</span><span>✦</span>
+    <span>White Lawn Collection</span><span>✦</span>
+    <span>Applique Fabrics</span><span>✦</span>
+    <span>Sindhi Cultural Collection</span><span>✦</span>
+    <span>Sindhi Dupatta Collection</span><span>✦</span>
+    <span>Exclusive Sale Items</span><span>✦</span>
+    <span>Custom Stitching Available</span><span>✦</span>
+    <span>COD Available</span><span>✦</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<div id="collections">
+  <div class="section-header">
+    <span class="section-label">Our Collections</span>
+    <h2 class="section-title">Crafted With Heritage & Elegance</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="collections">
+    <div class="collections-grid">
+
+      <!-- 1. Muharram Black -->
+      <a href="./black-collection.html" class="collection-card">
+  <div class="card-bg bg-black-ed">
+  <img src="black.jpeg" alt="Muharram Black Edition" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="card-pattern">✦</div>
+        <div class="card-overlay"></div>
+        <div class="card-arrow">→</div>
+        <div class="card-content">
+          <span class="card-badge">Exclusive Edition</span>
+          <h3 class="card-title">Muharram<br>Black Edition</h3>
+          <p class="card-desc">Premium black fabrics with<br>artisanal hand-work & zari detail</p>
+        </div>
+      </a>
+
+      <!-- 2. White Lawn -->
+      <a href="./white-lawn.html" class="collection-card">
+        <div class="card-bg bg-white-lawn">
+  <img src="White.jpg" alt="White Lawn" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="card-pattern" style="color:#1a1a1a;">❀</div>
+        <div class="card-overlay"></div>
+        <div class="card-arrow">→</div>
+        <div class="card-content">
+          <span class="card-badge">Summer Special</span>
+          <h3 class="card-title">White Lawn<br>Collection</h3>
+          <p class="card-desc">Soft, breathable lawn with<br>elegant white embroidery</p>
+        </div>
+      </a>
+
+      <!-- 3. Applique -->
+      <a href="./applique-fabrics.html" class="collection-card">
+        <div class="card-bg bg-applique">
+  <img src="APLIC.webp" alt="Applique Fabrics" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+
+        <div class="card-pattern">❋</div>
+        <div class="card-overlay"></div>
+        <div class="card-arrow">→</div>
+        <div class="card-content">
+          <span class="card-badge">Handcrafted</span>
+          <h3 class="card-title">Applique<br>Fabrics</h3>
+          <p class="card-desc">Traditional applique art on<br>premium fabric cuts & suits</p>
+        </div>
+      </a>
+
+      <!-- 4. Sindhi Collection -->
+      <a href="./sindhi-collection.html" class="collection-card">
+        <div class="card-bg bg-sindhi">
+  <img src="sindhi.jpg" alt="Sindhi Collection" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="card-pattern">☸</div>
+        <div class="card-overlay"></div>
+        <div class="card-arrow">→</div>
+        <div class="card-content">
+          <span class="card-badge">Cultural Heritage</span>
+          <h3 class="card-title">Sindhi Cultural<br>Collection</h3>
+          <p class="card-desc">Traditional Sindhi ajrak, rilli<br>patterns & cultural heritage wear</p>
+        </div>
+      </a>
+
+      <!-- 5. Sindhi Dupatta Collection -->
+      <a href="./dupatta.html" class="collection-card">
+        <div class="card-bg bg-dupatta">
+  <img src="dupatta.jpg" alt="Sindhi Dupatta Collection" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="card-pattern">❖</div>
+        <div class="card-overlay"></div>
+        <div class="card-arrow">→</div>
+        <div class="card-content">
+          <span class="card-badge">Traditional Shawls</span>
+          <h3 class="card-title">Sindhi Dupatta<br>Collection</h3>
+          <p class="card-desc">Exquisite block printed dupattas,<br>hand-woven mirrors & heavy shawls</p>
+        </div>
+      </a>
+
+      <!-- 6. Sale -->
+    
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">✂️</div>
+      <div class="feature-title">Custom Stitching</div>
+      <div class="feature-desc">Your exact measurements, your perfect fit. Standard & custom sizes available.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">Cash on Delivery</div>
+      <div class="feature-desc">Pay when your order arrives. Safe, secure & trusted across Pakistan.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <div class="feature-title">Premium Fabrics</div>
+      <div class="feature-desc">Handpicked lawn, chiffon, georgette & more sourced from trusted mills.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">WhatsApp Support</div>
+      <div class="feature-desc">Instant assistance at every step of your order journey.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">ZIVARA Couture</div>
+      <p class="footer-tagline">Elevating traditions with premium luxury fabrics, artisanal craftsmanship, and customizable stitched luxury.</p>
+    </div>
+    <div>
+      <h4 class="footer-heading">Collections</h4>
+      <ul class="footer-links">
+        <li><a href="./black-collection.html">Muharram Black Edition</a></li>
+        <li><a href="./white-lawn.html">White Lawn Collection</a></li>
+        <li><a href="./applique-fabrics.html">Applique Fabrics</a></li>
+        <li><a href="./sindhi-collection.html">Sindhi Cultural Collection</a></li>
+        <li><a href="./dupatta.html">Sindhi Dupatta Collection</a></li>
+        <!-- <li><a href="./sale.html">Sale Items</a></li> -->
+
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="./about.html">About Us</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./size-guide.html">Size Guide</a></li>
+        <li><a href="./book-first.html">📁 Book First</a></li>
+        <li><a href="./checkout.html">🛒 Checkout</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Contact</h4>
+      <div class="footer-contact">
+        <div>📧 zivaras86@gmail.com</div>
+        <div>📱 WhatsApp: 03115850847</div>
+        <div>📍 Pakistan — Nationwide Delivery</div>
+        <div style="display: flex; align-items: center; gap: 5px;">
+    <!-- TikTok Icon -->
+    <svg xmlns="http://w3.org" viewBox="0 0 448 512" style="width: 14px; height: 14px; fill: #8a8a8a; vertical-align: middle;">
+        <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+    </svg>
+    <!-- TikTok Link -->
+    <a href="https://tiktok.com" target="_blank" style="color: inherit; text-decoration: none;">TikTok: @zivarasstyle</a>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 ZIVARA Couture. All rights reserved.</span>
+    <span class="footer-copy" style="color:rgba(201,169,110,0.7);">Designed & Developed by <strong style="color:var(--gold-light);">Aqsa Dayo</strong></span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923115850847?text=Salam%20ZIVARA!%20I%20visited%20your%20website%20and%20want%20to%20know%20more%20about%20your%20collections." class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+
+</body>
+</html>
+
+

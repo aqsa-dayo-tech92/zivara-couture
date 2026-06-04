@@ -1,0 +1,414 @@
+bash
+
+
+# Sale page
+cat > /mnt/user-data/outputs/zivara/sale.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sale & Offers — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.sale-hero{background:var(--black);padding:120px 24px 64px;text-align:center;position:relative;overflow:hidden;}
+.sale-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,169,110,0.1),transparent 70%);}
+.sale-badge{display:inline-block;background:#c0392b;color:#fff;font-size:0.55rem;letter-spacing:0.35em;text-transform:uppercase;padding:6px 18px;margin-bottom:16px;animation:salePulse 2s ease-in-out infinite alternate;}
+@keyframes salePulse{from{background:#c0392b;}to{background:#e74c3c;}}
+.sale-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;color:#fff;line-height:1;margin-bottom:12px;position:relative;}
+.sale-title em{color:var(--gold);}
+.sale-sub{font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:32px;}
+.countdown{display:flex;justify-content:center;gap:20px;margin-top:20px;}
+.cd-item{text-align:center;}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold);display:block;line-height:1;}
+.cd-label{font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.cd-sep{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);opacity:0.4;margin-top:4px;}
+
+.offer-banner{background:var(--gold);padding:20px 24px;text-align:center;}
+.offer-banner p{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--black);font-weight:400;}
+.offer-banner strong{font-weight:400;}
+
+.sale-filters{padding:40px 24px 20px;max-width:1200px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;}
+.filter-btn{background:none;border:1px solid #e0d8cc;padding:8px 18px;font-family:'Josefin Sans',sans-serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:all .3s;}
+.filter-btn.active,.filter-btn:hover{background:var(--charcoal);color:var(--gold);border-color:var(--charcoal);}
+
+.old-price{font-size:0.7rem;color:#aaa;text-decoration:line-through;margin-right:6px;}
+.sale-price{color:#c0392b;font-size:0.95rem;font-weight:400;}
+.discount-tag{position:absolute;top:12px;left:12px;background:#c0392b;color:#fff;font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 10px;z-index:3;}
+.prod-label{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-muted);display:block;margin:6px 0 2px;}
+.product-img-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:0.25;}
+.p1{background:linear-gradient(160deg,#2d1a0e,#5a3010);}
+.p2{background:linear-gradient(160deg,#0a0a1a,#1a1a3d);}
+.p3{background:linear-gradient(160deg,#0d0d0d,#1a0a0a);}
+.p4{background:linear-gradient(160deg,#1a2d0a,#2a4a10);}
+.p5{background:linear-gradient(160deg,#1a0d2e,#2d1a45);}
+.p6{background:linear-gradient(160deg,#2d0a0a,#4a1414);}
+.p7{background:linear-gradient(160deg,#0a1a2d,#14284a);}
+.p8{background:linear-gradient(160deg,#1a1a0a,#2d2d14);}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <div class="header-actions">
+    <a href="index.html" class="back-link">← Home</a>
+    <a href="book-first.html" class="book-first-btn"><span>📁 Book First</span></a>
+  </div>
+</header>
+
+<div class="sale-hero">
+  <div class="sale-badge">🔥 Limited Time Sale</div>
+  <h1 class="sale-title">SUMMER <em>SALE</em></h1>
+  <p class="sale-sub">Up to 40% off on selected collections · While stocks last</p>
+  <div class="countdown" id="countdown">
+    <div class="cd-item"><span class="cd-num" id="cd-d">00</span><span class="cd-label">Days</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><span class="cd-num" id="cd-h">00</span><span class="cd-label">Hours</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><span class="cd-num" id="cd-m">00</span><span class="cd-label">Mins</span></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-item"><span class="cd-num" id="cd-s">00</span><span class="cd-label">Secs</span></div>
+  </div>
+</div>
+
+<div class="offer-banner">
+  <p>🎁 Use code <strong>ZIVARA10</strong> on WhatsApp orders for extra 10% off · 📦 Free delivery on orders above Rs. 3,000</p>
+</div>
+
+<div class="sale-filters">
+  <button class="filter-btn active" onclick="filterProducts('all',this)">All Sale Items</button>
+  <button class="filter-btn" onclick="filterProducts('lawn',this)">Lawn Suits</button>
+  <button class="filter-btn" onclick="filterProducts('dupatta',this)">Dupattas</button>
+  <button class="filter-btn" onclick="filterProducts('sindhi',this)">Sindhi</button>
+  <button class="filter-btn" onclick="filterProducts('applique',this)">Applique</button>
+</div>
+
+<div class="products-section">
+  <div class="products-grid" id="saleGrid">
+
+    <div class="product-card" data-cat="lawn">
+      <div class="product-img"><div class="product-img-bg p1"><div class="product-img-icon">🌸</div></div>
+  <img src="dupatta1.jpg" alt="Product Image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+        <div class="discount-tag">-30% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">3-Piece Lawn Suit</span>
+        <div class="product-name">Floral Embroidered Suit</div>
+        <div class="product-variant">Lawn · Multi Color</div>
+        <div class="product-price"><span class="old-price">Rs. 4,000</span><span class="sale-price">Rs. 2,800</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Floral+Embroidered+Suit+Sale&price=2800" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Floral%20Embroidered%20Suit%20on%20SALE%20(Rs.%202%2C800)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dupatta">
+      <div class="product-img"><div class="product-img-bg p2"><div class="product-img-icon">✨</div></div>
+        <div class="discount-tag">-25% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Chiffon Dupatta</span>
+        <div class="product-name">Blue Zari Chiffon Dupatta</div>
+        <div class="product-variant">Chiffon · Blue · Zari Border</div>
+        <div class="product-price"><span class="old-price">Rs. 2,000</span><span class="sale-price">Rs. 1,500</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Blue+Zari+Chiffon+Dupatta+Sale&price=1500" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Blue%20Zari%20Chiffon%20Dupatta%20on%20SALE%20(Rs.%201%2C500)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="lawn">
+      <div class="product-img"><div class="product-img-bg p3"><div class="product-img-icon">🖤</div></div>
+        <div class="discount-tag">-40% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Black Edition</span>
+        <div class="product-name">Cutwork Black Kurta</div>
+        <div class="product-variant">Cotton · Black · Cutwork</div>
+        <div class="product-price"><span class="old-price">Rs. 2,800</span><span class="sale-price">Rs. 1,680</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Cutwork+Black+Kurta+Sale&price=1680" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Cutwork%20Black%20Kurta%20on%20SALE%20(Rs.%201%2C680)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="sindhi">
+      <div class="product-img"><div class="product-img-bg p6"><div class="product-img-icon">🔴</div></div>
+        <div class="discount-tag">-20% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Sindhi Collection</span>
+        <div class="product-name">Ajrak Kurta Fabric</div>
+        <div class="product-variant">Cotton · Red-Black · Block Print</div>
+        <div class="product-price"><span class="old-price">Rs. 1,800</span><span class="sale-price">Rs. 1,440</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Ajrak+Kurta+Fabric+Sale&price=1440" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Ajrak%20Kurta%20Fabric%20on%20SALE%20(Rs.%201%2C440)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="applique">
+      <div class="product-img"><div class="product-img-bg p4"><div class="product-img-icon">🌿</div></div>
+        <div class="discount-tag">-35% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Applique Suit</span>
+        <div class="product-name">Green Garden Applique</div>
+        <div class="product-variant">Khaddar · Green · Leaf Motifs</div>
+        <div class="product-price"><span class="old-price">Rs. 3,500</span><span class="sale-price">Rs. 2,275</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Green+Garden+Applique+Sale&price=2275" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Green%20Garden%20Applique%20on%20SALE%20(Rs.%202%2C275)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="dupatta">
+      <div class="product-img"><div class="product-img-bg p5"><div class="product-img-icon">💜</div></div>
+        <div class="discount-tag">-25% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Georgette Dupatta</span>
+        <div class="product-name">Purple Mirror Georgette</div>
+        <div class="product-variant">Georgette · Purple · Mirror Work</div>
+        <div class="product-price"><span class="old-price">Rs. 2,200</span><span class="sale-price">Rs. 1,650</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Purple+Mirror+Georgette+Sale&price=1650" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Purple%20Mirror%20Georgette%20on%20SALE%20(Rs.%201%2C650)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="lawn">
+      <div class="product-img"><div class="product-img-bg p7"><div class="product-img-icon">🤍</div></div>
+        <div class="discount-tag">-20% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">White Lawn</span>
+        <div class="product-name">Chikan Kari White Suit</div>
+        <div class="product-variant">Lawn · Off-White · Chikan Work</div>
+        <div class="product-price"><span class="old-price">Rs. 3,200</span><span class="sale-price">Rs. 2,560</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Chikan+Kari+White+Suit+Sale&price=2560" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Chikan%20Kari%20White%20Suit%20on%20SALE%20(Rs.%202%2C560)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="sindhi">
+      <div class="product-img"><div class="product-img-bg p8"><div class="product-img-icon">🌊</div></div>
+        <div class="discount-tag">-15% OFF</div><button class="fav-btn" onclick="toggleFav(this)">♡</button></div>
+      <div class="product-info">
+        <span class="prod-label">Sindhi Collection</span>
+        <div class="product-name">Rilli Patchwork Shawl</div>
+        <div class="product-variant">Cotton · Multicolor · Hand-sewn</div>
+        <div class="product-price"><span class="old-price">Rs. 2,500</span><span class="sale-price">Rs. 2,125</span></div>
+        <div class="product-actions">
+          <a href="checkout.html?product=Rilli+Patchwork+Shawl+Sale&price=2125" class="btn-cart">🛒 Add to Cart</a>
+          <a href="https://wa.me/923331231639?text=Salam%20ZIVARA%2C%20I%20want%20to%20buy%20Rilli%20Patchwork%20Shawl%20on%20SALE%20(Rs.%202%2C125)." class="btn-wa" target="_blank">🟢 Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">ZIVARA Couture</div>
+  <div class="footer-links-row">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="contact.html">Contact</a><a href="book-first.html">Book First</a>
+    <a href="checkout.html">Checkout</a><a href="https://instagram.com/zivara.pk" target="_blank">@zivara.pk</a>
+  </div>
+  <div class="footer-copy">© 2025 ZIVARA Couture · zivaras86@gmail.com · 03115850847</div>
+</footer>
+
+<a href="https://wa.me/923115850847?text=Salam%20ZIVARA!%20I%20saw%20the%20sale%20and%20want%20to%20order." class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleFav(btn){btn.classList.toggle('active');btn.textContent=btn.classList.contains('active')?'♥':'♡';}
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#saleGrid .product-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+// Countdown timer — 7 days from page load
+const endTime = new Date().getTime() + (7*24*60*60*1000);
+function updateCountdown(){
+  const now=new Date().getTime();const diff=endTime-now;
+  if(diff<=0)return;
+  document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
+EOF
+
+# Track Order page
+cat > /mnt/user-data/outputs/zivara/track-order.html << 'EOF2'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order — ZIVARA Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a96e;--gold-light:#e8d5a3;--gold-dark:#8b6914;--black:#0a0a0a;--cream:#faf6f0;--charcoal:#1a1a1a;--muted:#7a6e60;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Josefin Sans',sans-serif;background:var(--black);color:#fff;min-height:100vh;display:flex;flex-direction:column;}
+a{text-decoration:none;}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.97);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid rgba(201,169,110,0.2);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--gold);letter-spacing:0.15em;}
+.logo span{font-style:italic;font-weight:300;color:var(--gold-light);}
+.back-link{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);transition:color .3s;}
+.back-link:hover{color:var(--gold);}
+
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;}
+.track-icon{font-size:3.5rem;margin-bottom:20px;}
+.track-label{font-size:0.58rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;text-align:center;}
+.track-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:300;text-align:center;margin-bottom:10px;}
+.track-title em{color:var(--gold);font-style:italic;}
+.track-sub{font-size:0.65rem;color:rgba(255,255,255,0.35);letter-spacing:0.12em;text-transform:uppercase;text-align:center;margin-bottom:48px;}
+
+.track-box{background:rgba(255,255,255,0.04);border:1px solid rgba(201,169,110,0.2);border-top:3px solid var(--gold);padding:36px;width:100%;max-width:520px;}
+.fg{margin-bottom:20px;}
+.fg label{display:block;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:7px;}
+.fg input{width:100%;padding:12px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(201,169,110,0.2);color:#fff;font-family:'Josefin Sans',sans-serif;font-size:0.82rem;outline:none;transition:border-color .3s;}
+.fg input::placeholder{color:rgba(255,255,255,0.2);}
+.fg input:focus{border-color:var(--gold);}
+.track-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:14px;font-family:'Josefin Sans',sans-serif;font-size:0.7rem;letter-spacing:0.28em;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+.track-btn:hover{background:var(--gold-light);}
+
+.track-result{display:none;margin-top:28px;padding:24px;background:rgba(255,255,255,0.03);border:1px solid rgba(201,169,110,0.15);}
+.tr-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.tr-id{font-size:0.68rem;color:var(--gold);}
+.tr-status{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;padding:4px 12px;background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);}
+.progress-track{position:relative;padding:0 0 0 24px;border-left:2px solid rgba(201,169,110,0.2);}
+.progress-step{position:relative;margin-bottom:20px;padding-left:16px;}
+.progress-step::before{content:'';position:absolute;left:-28px;top:4px;width:10px;height:10px;border-radius:50%;background:rgba(201,169,110,0.3);border:2px solid rgba(201,169,110,0.3);}
+.progress-step.done::before{background:var(--gold);border-color:var(--gold);}
+.progress-step.active::before{background:#25d366;border-color:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,0.2);}
+.ps-title{font-size:0.68rem;color:rgba(255,255,255,0.8);margin-bottom:2px;}
+.progress-step.done .ps-title{color:var(--gold);}
+.progress-step.active .ps-title{color:#25d366;}
+.ps-time{font-size:0.58rem;color:rgba(255,255,255,0.3);}
+
+.alt-track{width:100%;max-width:520px;margin-top:24px;text-align:center;}
+.alt-track p{font-size:0.65rem;color:rgba(255,255,255,0.3);margin-bottom:12px;letter-spacing:0.06em;}
+.wa-track-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;transition:background .3s;}
+.wa-track-btn:hover{background:#1ea952;}
+
+.courier-info{width:100%;max-width:520px;margin-top:40px;}
+.ci-title{font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;text-align:center;}
+.courier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.courier-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,169,110,0.1);padding:16px;text-align:center;}
+.c-name{font-size:0.62rem;color:rgba(255,255,255,0.6);margin-bottom:6px;}
+.c-link{font-size:0.55rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;}
+
+footer{background:rgba(0,0,0,0.5);padding:24px;text-align:center;border-top:1px solid rgba(201,169,110,0.1);}
+.f-copy{font-size:0.58rem;color:rgba(255,255,255,0.25);}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);}
+.wa-float svg{width:26px;height:26px;fill:#fff;}
+
+@media(max-width:560px){.courier-grid{grid-template-columns:1fr 1fr;}header{padding:0 16px;}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">ZIVARA <span>Couture</span></a>
+  <a href="index.html" class="back-link">← Home</a>
+</header>
+
+<div class="main">
+  <div class="track-icon">📦</div>
+  <span class="track-label">Order Tracking</span>
+  <h1 class="track-title">Track Your <em>Order</em></h1>
+  <p class="track-sub">Enter your phone number or order ID</p>
+
+  <div class="track-box">
+    <div class="fg">
+      <label>Phone Number / Order ID</label>
+      <input type="text" id="trackInput" placeholder="e.g. 0331-1231639 or ZVR-00123">
+    </div>
+    <button class="track-btn" onclick="trackOrder()">🔍 Track My Order</button>
+    <div class="track-result" id="trackResult">
+      <div class="tr-header">
+        <span class="tr-id" id="tr-id">Order #ZVR-00123</span>
+        <span class="tr-status">In Transit</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-step done">
+          <div class="ps-title">✓ Order Received</div>
+          <div class="ps-time">ZIVARA confirmed your order</div>
+        </div>
+        <div class="progress-step done">
+          <div class="ps-title">✓ Processing</div>
+          <div class="ps-time">Stitching / packing in progress</div>
+        </div>
+        <div class="progress-step active">
+          <div class="ps-title">📦 Dispatched</div>
+          <div class="ps-time">Handed to courier — out for delivery</div>
+        </div>
+        <div class="progress-step">
+          <div class="ps-title">🏠 Delivered</div>
+          <div class="ps-time">Pending delivery to your address</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alt-track">
+    <p>For real-time courier tracking or to get your tracking number:</p>
+    <a href="https://wa.me/923331231639?text=Salam%20ZIVARA!%20I%20want%20to%20track%20my%20order.%20My%20phone%20number%20is%3A%20" target="_blank" class="wa-track-btn">
+      💬 WhatsApp for Tracking Number
+    </a>
+  </div>
+
+  <div class="courier-info">
+    <p class="ci-title">Our Courier Partners</p>
+    <div class="courier-grid">
+      <div class="courier-card">
+        <div class="c-name">TCS</div>
+        <a href="https://www.tcs.com.pk" target="_blank" class="c-link">Track →</a>
+      </div>
+      <div class="courier-card">
+        <div class="c-name">Leopards</div>
+        <a href="https://www.leopardscourier.com" target="_blank" class="c-link">Track →</a>
+      </div>
+      <div class="courier-card">
+        <div class="c-name">M&P</div>
+        <a href="https://mpak.com.pk" target="_blank" class="c-link">Track →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><p class="f-copy">© 2025 ZIVARA Couture · zivaras86@gmail.com · WhatsApp: 03331231639</p></footer>
+
+<a href="https://wa.me/923331231639?text=Salam%20ZIVARA!" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+<script>
+function trackOrder(){
+  const v=document.getElementById('trackInput').value.trim();
+  if(!v){alert('Please enter your phone number or order ID.');return;}
+  document.getElementById('tr-id').textContent='Order for: '+v;
+  document.getElementById('trackResult').style.display='block';
+}
+</script>
+</body>
+</html>
+EOF2
+echo "sale and track done"
+Output
+
+sale and track done
+
